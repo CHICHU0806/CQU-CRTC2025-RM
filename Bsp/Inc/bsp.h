@@ -18,7 +18,7 @@ class Motor {
 public:
     Motor(TIM_HandleTypeDef* tim, uint32_t channel, MotorType type);
 
-    void init();
+    void bsp_init();
     void setSpeed(float duty);    // [0.0, 1.0] 控制直流电机
     void setAngle(float angle);   // [0, 180] 控制舵机
 
@@ -33,7 +33,7 @@ private:
 extern "C" {
 #endif
 
-    void Init();
+    void BSP_Init();
     void Servo_SetAngle(float angle);
     void DC_SetSpeed(float duty);
 

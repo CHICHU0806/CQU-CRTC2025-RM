@@ -8,7 +8,7 @@
 Motor::Motor(TIM_HandleTypeDef* tim, uint32_t channel, MotorType type)
     : m_tim(tim), m_channel(channel), m_type(type){}
 
-void Motor::init()
+void Motor::bsp_init()
 {
     HAL_TIM_PWM_Start(m_tim, m_channel);
 }
@@ -26,7 +26,7 @@ void Motor::setSpeed(float duty)
         duty = 1.0f;
     }
 
-    auto compare = (uint32_t)(m_tim->Init.Period * duty);
+    auto compare = static_cast<uint32_t>(m_tim->Init.Period * duty);
 
     __HAL_TIM_SET_COMPARE(m_tim, m_channel, compare);
 }
@@ -37,24 +37,25 @@ void Motor::setAngle(float angle)
         return;
     }
 
-    if (angle < 0) {
-        angle = 0;
+    if (angle < -90) {
+        angle = -90;
     }
-    if (angle > 180) {
-        angle = 180;
+    if (angle > 90) {
+        angle = 90;
     }
 
-    auto pulse = 500 + (uint16_t)(angle / 180.0f * 2000.0f);
+    auto pulse = 1500 + static_cast<uint16_t>(angle / 180.0f * 2000.0f);
+
     __HAL_TIM_SET_COMPARE(m_tim, m_channel, pulse);
 }
 
 extern "C"{
-    static Motor Servo(&htim2, TIM_CHANNEL_1, MotorType::Servo);
+    static Motor Servo(&htim2, TIM_CHANNEL_2, MotorType::Servo);
     static Motor DC(&htim2, TIM_CHANNEL_1, MotorType::DC);
 
-    void Init() {
-        Servo.init();
-        DC.init();
+    void BSP_Init() {
+        Servo.bsp_init();
+        DC.bsp_init();
     }
 
     void Servo_SetAngle(float angle){
