@@ -37,7 +37,10 @@ enable_language(C ASM)
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME}
         Bsp/Src/bsp.cpp
-        Bsp/Inc/bsp.h)
+        Bsp/Inc/bsp.h
+        Task/Inc/TaskBase.h
+        Task/Src/controlTask.cpp
+        Task/Inc/controlTask.h)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
@@ -57,6 +60,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
         Bsp/Src
         Bsp/Inc
+        Task/Inc
+        Task/Src
 )
 
 # Add project symbols (macros)
