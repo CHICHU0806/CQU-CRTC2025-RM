@@ -23,7 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "bsp.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -88,23 +88,15 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_TIM2_Init();
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
   /* USER CODE BEGIN 2 */
-
+  Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    for (int i = 0; i < 1000; i++) {
-      __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, i);
-      HAL_Delay(1);
-    }
-    for (int i = 1000; i > 0; i--) {
-      __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, i);
-      HAL_Delay(1);
-    }
+    DC_SetSpeed(0.5f);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
