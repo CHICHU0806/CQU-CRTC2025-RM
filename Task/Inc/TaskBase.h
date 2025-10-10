@@ -8,6 +8,7 @@
 #pragma once
 #include "cmsis_os.h"
 
+#ifdef __cplusplus
 class TaskBase {
 public:
     // 虚析构函数，确保派生类正确析构
@@ -39,5 +40,6 @@ private:
         task->run();
     }
 };
+#endif
 
 #endif //C8T6_TASKBASE_H
