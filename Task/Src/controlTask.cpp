@@ -2,14 +2,14 @@
 // Created by 20852 on 2025/10/10.
 //
 
-    #include "controlTask.h"
+#include "controlTask.h"
 #include "bsp.h"
 
 void ControlTask::run() {
     BSP_Init();
 
     for (;;) {
-        DC_SetSpeed(0.5);
+        DC_SetSpeed(1);
         osDelay(10);
     }
 }

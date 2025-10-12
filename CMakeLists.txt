@@ -39,7 +39,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         Bsp/Inc/bsp.h
         Task/Inc/TaskBase.h
         Task/Src/controlTask.cpp
-        Task/Inc/controlTask.h)
+        Task/Inc/controlTask.h
+        Core/Src/spi.c)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
