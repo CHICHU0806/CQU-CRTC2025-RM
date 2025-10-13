@@ -40,7 +40,11 @@ add_executable(${CMAKE_PROJECT_NAME}
         Task/Inc/TaskBase.h
         Task/Src/controlTask.cpp
         Task/Inc/controlTask.h
-        Core/Src/spi.c)
+        Core/Src/spi.c
+        PS2/Src/PS2.cpp
+        PS2/Inc/PS2.h
+        Task/Src/decodeTask.cpp
+        Task/Inc/decodeTask.h)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
@@ -62,6 +66,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
         Bsp/Inc
         Task/Inc
         Task/Src
+        PS2/Src
+        PS2/Inc
 )
 
 # Add project symbols (macros)

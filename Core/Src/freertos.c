@@ -22,10 +22,12 @@
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
+#include "tim.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "controlTask.h"
+extern void ControlTask_Init(void);
+extern void DecodeTask_Init(void);
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -107,7 +109,8 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
-  //ControlTask_Init();
+  DecodeTask_Init();
+  ControlTask_Init();
   /* USER CODE END RTOS_THREADS */
 
 }

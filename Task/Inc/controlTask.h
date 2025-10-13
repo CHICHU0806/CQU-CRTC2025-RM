@@ -7,6 +7,7 @@
 
 #pragma once
 #include "TaskBase.h"
+#include "tim.h"
 
 #ifdef __cplusplus
 class ControlTask : public TaskBase {

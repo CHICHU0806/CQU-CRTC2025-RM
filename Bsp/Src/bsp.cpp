@@ -50,8 +50,8 @@ void Motor::setAngle(float angle)
 }
 
 extern "C"{
-    static Motor Servo(&htim2, TIM_CHANNEL_2, MotorType::Servo);
     static Motor DC(&htim2, TIM_CHANNEL_1, MotorType::DC);
+    static Motor Servo(&htim2, TIM_CHANNEL_2, MotorType::Servo);
 
     void BSP_Init() {
         Servo.bsp_init();

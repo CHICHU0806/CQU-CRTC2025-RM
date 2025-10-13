@@ -7,6 +7,7 @@
 
 #pragma once
 #include "cmsis_os.h"
+#include "main.h"
 
 #ifdef __cplusplus
 class TaskBase {

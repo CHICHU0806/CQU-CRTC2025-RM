@@ -26,19 +26,16 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "bsp.h"
-
-extern SPI_HandleTypeDef hspi1;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-volatile uint32_t abc = 0;
+
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define PS2_ATT_LOW()   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET)
-#define PS2_ATT_HIGH()  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET)
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -62,27 +59,6 @@ void MX_FREERTOS_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-// 发送并接收一个字节
-static uint8_t PS2_Transfer(uint8_t data)
-{
-  uint8_t rx = 0;
-  HAL_SPI_TransmitReceive(&hspi1, &data, &rx, 1, 10);
-  return rx;
-}
-
-// 读取一次完整帧（9字节）
-void PS2_Read(uint8_t data_out[9], uint8_t data_in[9])
-{
-  PS2_ATT_LOW();
-  HAL_Delay(1);
-
-  for (int i = 0; i < 9; i++) {
-    data_in[i] = PS2_Transfer(data_out[i]);
-    HAL_Delay(1);
-  }
-
-  PS2_ATT_HIGH();
-}
 /* USER CODE END 0 */
 
 /**
@@ -118,18 +94,15 @@ int main(void)
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
   BSP_Init();
-
-  uint8_t tx_buf[9] = {0x01, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-  uint8_t rx_buf[9] = {0};
-
-  HAL_Delay(100); // 上电等待手柄就绪
+  // HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);
+  // HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2);
   /* USER CODE END 2 */
 
   /* Call init function for freertos objects (in cmsis_os2.c) */
-  // MX_FREERTOS_Init();
+  MX_FREERTOS_Init();
 
   /* Start scheduler */
-  //osKernelStart();
+  osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
 
@@ -137,13 +110,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    PS2_Read(tx_buf, rx_buf);
-
-
-    abc = rx_buf[5]; // 摇杆数据
-    // 在调试器里看 rx_buf
-    // 如果正确应类似: 0xFF, 0x41 或 0x73, 0x5A, xx, xx, xx...
-    HAL_Delay(100);
+    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+    HAL_Delay(200);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
