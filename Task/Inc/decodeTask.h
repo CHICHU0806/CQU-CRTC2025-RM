@@ -1,42 +1,73 @@
-//
-// Created by 20852 on 2025/10/12.
-//
-
 #ifndef C8T6_DECODETASK_H
 #define C8T6_DECODETASK_H
 
-#pragma once
 #include "TaskBase.h"
 #include "PS2.h"
 
-struct PS2Data {
-    // 方向键
-    bool up, down, left, right;
-    // 肩键
-    bool l1, l2, r1, r2;
-    // 形状键
-    bool Y, B, A, X;
-    // 摇杆
-    int8_t lx, ly, rx, ry;
-};
+#include <stdint.h>
+
+typedef struct
+{
+    uint8_t up;
+    uint8_t right;
+    uint8_t down;
+    uint8_t left;
+
+    uint8_t l2;
+    uint8_t r2;
+    uint8_t l1;
+    uint8_t r1;
+
+    uint8_t Y;
+    uint8_t B;
+    uint8_t A;
+    uint8_t X;
+
+    int16_t rx;
+    int16_t ry;
+
+    int16_t lx;
+    int16_t ly;
+
+    uint8_t mode;
+
+    uint8_t online;
+
+} PS2Data;
+
 
 #ifdef __cplusplus
-class DecodeTask : public TaskBase {
+
+class DecodeTask : public TaskBase
+{
 public:
-    void run() override;   // 继承并实现 run()
+    void run() override;
+
+private:
+    static void decode(
+        const PS2RawData& raw,
+        PS2Data& output
+    );
+
+    static void clear(
+        PS2Data& output
+    );
 };
+
 #endif
+
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-    void DecodeTask_Init();
+    void DecodeTask_Init(void);
 
-    extern volatile PS2Data ps2Data;
+    void PS2Data_Get(PS2Data* data);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif //C8T6_DECODETASK_H
+
+#endif // C8T6_DECODETASK_H

@@ -1,46 +1,56 @@
-//
-// Created by 20852 on 2025/10/10.
-//
-
 #ifndef C8T6_TASKBASE_H
 #define C8T6_TASKBASE_H
 
 #pragma once
+
 #include "cmsis_os.h"
 #include "main.h"
 
 #ifdef __cplusplus
-class TaskBase {
+
+class TaskBase
+{
 public:
-    // 虚析构函数，确保派生类正确析构
     virtual ~TaskBase() = default;
 
-    // 每个任务必须实现的函数，即逻辑部分
     virtual void run() = 0;
 
-    // 启动任务，包装 osThreadCreate
-    void start(char* name, uint32_t stackSize, osPriority priority) {
-        osThreadDef_t taskDef;
+    bool start(const char* name,uint32_t stackSize,osPriority priority){
+        osThreadDef_t taskDef{};
 
-        taskDef.name      = name;       // 任务名称
-        taskDef.pthread   = taskEntry;  // 静态入口函数
-        taskDef.tpriority = priority;   // 任务优先级
-        taskDef.instances = 1;          // 任务实例数
-        taskDef.stacksize = stackSize;  // 任务栈大小
+        taskDef.name      = const_cast<char*>(name);
+        taskDef.pthread   = taskEntry;
+        taskDef.tpriority = priority;
+        taskDef.instances = 1;
+        taskDef.stacksize = stackSize;
 
-        handle_ = osThreadCreate(&taskDef, this);  // this 指针传递给静态入口
+        handle_ = osThreadCreate(&taskDef,this);
+
+        return handle_ != nullptr;
+    }
+
+    bool isCreated() const
+    {
+        return handle_ != nullptr;
     }
 
 protected:
-    osThreadId handle_ = nullptr;  // 保存 FreeRTOS 任务句柄
+    osThreadId handle_ = nullptr;
 
 private:
-    // 静态入口函数，真正调用对象的 run()
-    static void taskEntry(void const* argument) {
-        auto* task = static_cast<TaskBase*>(const_cast<void*>(argument));
+    static void taskEntry(void const* argument)
+    {
+        if (argument == nullptr)
+        {
+            return;
+        }
+
+        auto* task =static_cast<TaskBase*>(const_cast<void*>(argument));
+
         task->run();
     }
 };
+
 #endif
 
-#endif //C8T6_TASKBASE_H
+#endif // C8T6_TASKBASE_H
